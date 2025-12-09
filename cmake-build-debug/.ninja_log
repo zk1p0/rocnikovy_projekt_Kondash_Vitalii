@@ -1,3 +1,6 @@
 # ninja log v6
-2	355	7870055927800022	CMakeFiles/battleship.dir/src/main.cpp.obj	de0a4490317208e3
-357	771	7870055931351578	battleship.exe	35996160a97e831
+4	414	7870142958331211	CMakeFiles/battleship.dir/src/main.cpp.obj	de0a4490317208e3
+414	848	7870142962441099	battleship.exe	63baf30731ff21ae
+13	344	7870142958426299	CMakeFiles/battleship.dir/src/positions.cpp.obj	f31c8bc588c52fe1
+4	281	7870143096811165	CMakeFiles/battleship.dir/src/main.cpp.obj	de0a4490317208e3
+281	793	7870143099590169	battleship.exe	63baf30731ff21ae

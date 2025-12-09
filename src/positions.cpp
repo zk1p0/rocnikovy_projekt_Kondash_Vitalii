@@ -2,7 +2,9 @@
 
 using namespace std;
 
-/*We are looking for all possible locations for one ship.*/
+/*We are looking for all possible locations for one ship.
+ * generates all possible arrangements of two ships.
+ */
 
 
 static int index(int row, int collum)  {
@@ -37,5 +39,24 @@ vector <ShipCell> gen_location()  {
 
 
     return ships;
+}
 
+vector <Position> gen_all_location()  {
+    vector <Position> positions;
+
+    vector <ShipCell> ships = gen_location();
+    int n = static_cast<int> (ships.size());
+
+    for (int i = 0; i < n; i++)  {
+        for (int j = i+1; j < n; j++)  {
+            ShipCell s1 = ships[i];
+            ShipCell s2 = ships[j];
+
+            if ((s1 & s2) == 0)  {
+                positions.push_back(Position{s1, s2});
+            }
+        }
+    }
+
+    return positions;
 }

@@ -11,7 +11,7 @@ static int index(int row, int collum)  {
 
 static ShipCell pos(int row, int collum, bool in_rows)  {
     ShipCell cell = 0;
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < 3; i++)  {
           int r = row + (in_rows ? 0 : i);
           int c = collum + (in_rows ? i : 0);
           int id = index(r, c);

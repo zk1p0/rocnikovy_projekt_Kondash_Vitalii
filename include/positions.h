@@ -13,3 +13,5 @@ struct Position  {
 };
 
 std::vector<Position> gen_all_location();
+
+void print_position(const Position& pos);

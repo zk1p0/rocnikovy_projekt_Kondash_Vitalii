@@ -10,3 +10,31 @@ add_executable(battleship
         )
 
 target_include_directories(battleship PRIVATE include)
+
+# tests
+
+include(FetchContent)
+
+FetchContent_Declare  (
+        googletest
+        URL https://github.com/google/googletest/archive/refs/heads/main.zip
+)
+
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+
+add_executable(positions_tests
+        tests/positionstest.cpp
+        src/positions.cpp
+)
+target_include_directories(positions_tests PRIVATE include)
+
+target_link_libraries(positions_tests
+        GTest::gtest_main
+)
+
+include(GoogleTest)
+gtest_discover_tests(positions_tests)

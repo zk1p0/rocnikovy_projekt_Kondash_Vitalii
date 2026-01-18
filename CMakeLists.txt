@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(battleship
         src/main.cpp
         src/positions.cpp
+        src/knowledge.cpp
         )
 
 target_include_directories(battleship PRIVATE include)
@@ -36,5 +37,16 @@ target_link_libraries(positions_tests
         GTest::gtest_main
 )
 
+add_executable(knowledge_tests
+        tests/knowledgetest.cpp
+        src/positions.cpp
+        src/knowledge.cpp
+)
+target_include_directories(knowledge_tests PRIVATE include)
+target_link_libraries(knowledge_tests
+        GTest::gtest_main
+)
+
 include(GoogleTest)
 gtest_discover_tests(positions_tests)
+gtest_discover_tests(knowledge_tests)

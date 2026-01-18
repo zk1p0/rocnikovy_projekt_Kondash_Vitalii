@@ -27,7 +27,7 @@ static bool ship_at(const Position& pos, int row, int col)  {
 }
 
 
-static void explore(const KnowState& state, int depth, const std::vector<std::pair<int,int>>& order, TreeStats& stats)  {
+static void explore(const KnowState& state, int depth, const vector<pair<int,int>>& order, TreeStats& stats)  {
     stats.nodes++;
 
     if (depth >= static_cast<int>(order.size()) ||

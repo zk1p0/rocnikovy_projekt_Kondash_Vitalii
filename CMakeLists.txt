@@ -8,6 +8,7 @@ add_executable(battleship
         src/main.cpp
         src/positions.cpp
         src/knowledge.cpp
+        src/tree.cpp
         )
 
 target_include_directories(battleship PRIVATE include)
@@ -47,6 +48,18 @@ target_link_libraries(knowledge_tests
         GTest::gtest_main
 )
 
+add_executable(tree_tests
+        tests/treetest.cpp
+        src/positions.cpp
+        src/knowledge.cpp
+        src/tree.cpp
+)
+target_include_directories(tree_tests PRIVATE include)
+target_link_libraries(tree_tests
+        GTest::gtest_main
+)
+
 include(GoogleTest)
 gtest_discover_tests(positions_tests)
 gtest_discover_tests(knowledge_tests)
+gtest_discover_tests(tree_tests)

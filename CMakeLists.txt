@@ -9,6 +9,7 @@ add_executable(battleship
         src/positions.cpp
         src/knowledge.cpp
         src/tree.cpp
+        src/strategy.cpp
         )
 
 target_include_directories(battleship PRIVATE include)
@@ -53,7 +54,6 @@ add_executable(tree_tests
         src/positions.cpp
         src/knowledge.cpp
         src/tree.cpp
-        src/strategy.cpp
 )
 target_include_directories(tree_tests PRIVATE include)
 target_link_libraries(tree_tests
@@ -64,3 +64,18 @@ include(GoogleTest)
 gtest_discover_tests(positions_tests)
 gtest_discover_tests(knowledge_tests)
 gtest_discover_tests(tree_tests)
+
+add_executable(strategy_tests
+        tests/strategytest.cpp
+        src/positions.cpp
+        src/knowledge.cpp
+        src/strategy.cpp
+)
+
+target_include_directories(strategy_tests PRIVATE include)
+
+target_link_libraries(strategy_tests
+        GTest::gtest_main
+)
+
+gtest_discover_tests(strategy_tests)

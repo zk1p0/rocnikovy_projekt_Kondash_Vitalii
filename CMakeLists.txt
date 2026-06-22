@@ -53,6 +53,7 @@ add_executable(tree_tests
         src/positions.cpp
         src/knowledge.cpp
         src/tree.cpp
+        src/strategy.cpp
 )
 target_include_directories(tree_tests PRIVATE include)
 target_link_libraries(tree_tests
